@@ -38,7 +38,32 @@ def generate_nickname_tool(
     Returns:
         {"nickname": "<생성된 닉네임>"} 형식의 딕셔너리 (7~12자, 영어)
     """
-    return generate_nickname(keyword1, keyword2, keyword3, style, keyword4)
+    try:
+        # 입력 검증
+        if not keyword1 or not keyword1.strip():
+            return {"nickname": "UnknownUser", "error": "첫 번째 키워드는 필수입니다."}
+        
+        if not keyword2 or not keyword2.strip():
+            return {"nickname": "UnknownUser", "error": "두 번째 키워드는 필수입니다."}
+        
+        if not keyword3 or not keyword3.strip():
+            return {"nickname": "UnknownUser", "error": "세 번째 키워드는 필수입니다."}
+        
+        if not style or not style.strip():
+            style = "creative"  # 기본값
+        
+        # 닉네임 생성
+        result = generate_nickname(keyword1, keyword2, keyword3, style, keyword4)
+        
+        # 결과 검증
+        if not result or "nickname" not in result:
+            return {"nickname": "UnknownUser", "error": "닉네임 생성에 실패했습니다."}
+        
+        return result
+        
+    except Exception as e:
+        # 에러 발생 시 안전한 기본값 반환
+        return {"nickname": "UnknownUser", "error": f"오류가 발생했습니다: {str(e)}"}
 
 if __name__ == "__main__":
     mcp.run()

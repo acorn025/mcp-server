@@ -294,13 +294,29 @@ def generate_nickname(keyword1: str, keyword2: str, keyword3: str, style: str, k
     Returns:
         {"nickname": "<생성된 닉네임>"} 형식의 딕셔너리 (7~12자, 영어)
     """
+    # 입력 타입 검증
+    if not isinstance(keyword1, str) or not isinstance(keyword2, str) or not isinstance(keyword3, str):
+        return {"nickname": "UnknownUser"}
+    
+    if not isinstance(style, str):
+        style = "creative"
+    
     # 키워드 리스트 정리 및 영어로 변환
     keywords_list = [keyword1, keyword2, keyword3]
-    if keyword4:
+    if keyword4 and isinstance(keyword4, str):
         keywords_list.append(keyword4)
     
-    # 영어로 변환
-    english_keywords = [_translate_keyword(k) for k in keywords_list if k.strip()]
+    # 영어로 변환 (None이나 빈 문자열 필터링)
+    english_keywords = []
+    for k in keywords_list:
+        if k and isinstance(k, str) and k.strip():
+            try:
+                translated = _translate_keyword(k)
+                if translated:
+                    english_keywords.append(translated)
+            except Exception:
+                # 변환 실패 시 기본값 사용
+                english_keywords.append("user")
     
     if not english_keywords:
         return {"nickname": "UnknownUser"}
