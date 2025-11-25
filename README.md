@@ -47,10 +47,30 @@ mcp-server/
 ### 도구 (Tools)
 - `echo`: 입력된 텍스트를 그대로 반환
 - `add`: 두 숫자를 더함
+- `generate_nickname`: 키워드 3-4개와 스타일을 조합하여 자연스러운 영어 닉네임을 생성
+  - 키워드: 한글/영어 키워드 입력 가능 (한글은 자동으로 영어로 변환)
+  - 스타일: "aesthetic", "cute", "game", "professional"
+  - 반환: 7~12자 길이의 영어 닉네임
 
 ### 리소스 (Resources)
 - `example://resource1`: 예제 텍스트 리소스
 - `example://resource2`: 예제 JSON 리소스
+
+## 프로젝트 구조
+
+```
+mcp-server/
+├── src/
+│   └── index.ts          # 메인 서버 코드
+├── mcp/
+│   └── modules/
+│       └── nickname.py   # 닉네임 생성 모듈
+├── dist/                 # 빌드 출력 (자동 생성)
+├── package.json          # 프로젝트 설정 및 의존성
+├── requirements.txt      # Python 의존성 (표준 라이브러리만 사용)
+├── tsconfig.json         # TypeScript 설정
+└── README.md            # 이 파일
+```
 
 ## 개발 가이드
 

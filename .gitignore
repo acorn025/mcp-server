@@ -25,3 +25,17 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Test files
+test_*.py
+test_*.js
+*.test.js
+
+# Temporary files
+.temp_*.py
